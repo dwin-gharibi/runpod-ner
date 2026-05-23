@@ -1,0 +1,82 @@
+{
+  "title": "Runpod NLP (NER · Sentiment · POS · Lang-Detect · Tokenize)",
+  "description": "Serverless multi-task NLP toolbox: named-entity recognition, sentiment, part-of-speech tagging, language detection, tokenization, and noun-phrase extraction. Combines fast CPU spaCy pipelines with higher-quality HuggingFace token-classification and sequence-classification models. Multi-language support including English, German, French, Spanish, Persian/Farsi, and Arabic.",
+  "type": "serverless",
+  "category": "language",
+  "iconUrl": "https://example.com/icon.png",
+  "config": {
+    "runsOn": "CPU",
+    "containerDiskInGb": 10,
+    "presets": [
+      {
+        "name": "English Fast (spaCy small)",
+        "defaults": {
+          "NER_MODEL": "en_core_web_sm",
+          "SENTIMENT_MODEL": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "SPACY_MODEL": "en_core_web_sm"
+        }
+      },
+      {
+        "name": "English Best (HF bert-NER + roberta sentiment)",
+        "defaults": {
+          "NER_MODEL": "dslim/bert-base-NER",
+          "SENTIMENT_MODEL": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "SPACY_MODEL": "en_core_web_sm"
+        }
+      },
+      {
+        "name": "Multilingual (xx_ent + multilingual BERT-NER)",
+        "defaults": {
+          "NER_MODEL": "Davlan/bert-base-multilingual-cased-ner-hrl",
+          "SENTIMENT_MODEL": "nlptown/bert-base-multilingual-uncased-sentiment",
+          "SPACY_MODEL": "xx_ent_wiki_sm"
+        }
+      },
+      {
+        "name": "Persian (HooshvareLab pack)",
+        "defaults": {
+          "NER_MODEL": "HooshvareLab/bert-fa-base-uncased-ner-peyma",
+          "SENTIMENT_MODEL": "HooshvareLab/bert-fa-base-uncased-sentiment-deepsentipers-multi",
+          "SPACY_MODEL": "xx_ent_wiki_sm"
+        }
+      },
+      {
+        "name": "Full pipeline (NER + sentiment + POS + lang)",
+        "defaults": {
+          "NER_MODEL": "dslim/bert-base-NER",
+          "SENTIMENT_MODEL": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "SPACY_MODEL": "en_core_web_sm"
+        }
+      }
+    ],
+    "env": [
+      {
+        "key": "NER_MODEL",
+        "input": {
+          "name": "Default NER model",
+          "type": "string",
+          "description": "Default model used for NER when the request does not specify 'ner_model'. HuggingFace token-classification model IDs or spaCy pipeline names are accepted.",
+          "default": "dslim/bert-base-NER"
+        }
+      },
+      {
+        "key": "SENTIMENT_MODEL",
+        "input": {
+          "name": "Default sentiment model",
+          "type": "string",
+          "description": "Default HuggingFace sequence-classification model used for sentiment when the request does not specify 'sentiment_model'.",
+          "default": "cardiffnlp/twitter-roberta-base-sentiment-latest"
+        }
+      },
+      {
+        "key": "SPACY_MODEL",
+        "input": {
+          "name": "Default spaCy model",
+          "type": "string",
+          "description": "Default spaCy pipeline name used for POS / tokenize / noun_phrases (and for NER when engine='spacy').",
+          "default": "en_core_web_sm"
+        }
+      }
+    ]
+  }
+}

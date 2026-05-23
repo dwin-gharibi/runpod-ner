@@ -1,0 +1,130 @@
+{
+  "tests": [
+    {
+      "name": "ner_english_hf",
+      "input": {
+        "text": "Barack Obama was born in Hawaii and served as President of the United States.",
+        "tasks": ["ner"],
+        "ner_model": "dslim/bert-base-NER",
+        "engine": "hf"
+      },
+      "timeout": 120000
+    },
+    {
+      "name": "ner_multilingual_hf",
+      "input": {
+        "texts": [
+          "Angela Merkel war Bundeskanzlerin von Deutschland.",
+          "تهران پایتخت ایران است و جمعیت بزرگی دارد.",
+          "Emmanuel Macron est le président de la République française."
+        ],
+        "tasks": ["ner"],
+        "ner_model": "Davlan/bert-base-multilingual-cased-ner-hrl",
+        "engine": "hf"
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "sentiment_english",
+      "input": {
+        "text": "I absolutely love this product, it works flawlessly!",
+        "tasks": ["sentiment"],
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest"
+      },
+      "timeout": 120000
+    },
+    {
+      "name": "sentiment_persian",
+      "input": {
+        "text": "این فیلم واقعا فوق العاده بود و خیلی لذت بردم.",
+        "tasks": ["sentiment"],
+        "sentiment_model": "HooshvareLab/bert-fa-base-uncased-sentiment-deepsentipers-multi"
+      },
+      "timeout": 120000
+    },
+    {
+      "name": "pos_and_tokenize_spacy",
+      "input": {
+        "text": "The quick brown fox jumps over the lazy dog.",
+        "tasks": ["pos", "tokenize"],
+        "spacy_model": "en_core_web_sm"
+      },
+      "timeout": 60000
+    },
+    {
+      "name": "lang_detect_multilingual",
+      "input": {
+        "texts": [
+          "The weather in Paris is lovely today.",
+          "Das Wetter ist heute schön in Berlin.",
+          "هوای تهران امروز بسیار خوب است.",
+          "El clima en Madrid es estupendo hoy."
+        ],
+        "tasks": ["lang_detect"]
+      },
+      "timeout": 60000
+    },
+    {
+      "name": "noun_phrases_spacy",
+      "input": {
+        "text": "Autonomous vehicles use deep neural networks to interpret sensor data.",
+        "tasks": ["noun_phrases"],
+        "spacy_model": "en_core_web_sm"
+      },
+      "timeout": 60000
+    },
+    {
+      "name": "full_pipeline_all_tasks",
+      "input": {
+        "text": "Apple Inc. announced record profits in Cupertino last week, and investors are extremely happy.",
+        "tasks": ["ner", "sentiment", "pos", "lang_detect", "tokenize", "noun_phrases"],
+        "ner_model": "dslim/bert-base-NER",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "spacy_model": "en_core_web_sm"
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "batch_texts_ner",
+      "input": {
+        "texts": [
+          "Microsoft acquired GitHub in 2018.",
+          "Marie Curie was born in Warsaw.",
+          "The Eiffel Tower is located in Paris, France."
+        ],
+        "tasks": ["ner"],
+        "ner_model": "dslim/bert-base-NER",
+        "engine": "hf"
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "hf_ner_aggregation_first",
+      "input": {
+        "text": "George Washington crossed the Delaware River with his troops.",
+        "tasks": ["ner"],
+        "ner_model": "dslim/bert-base-NER",
+        "engine": "hf",
+        "aggregation_strategy": "first"
+      },
+      "timeout": 120000
+    }
+  ],
+  "config": {
+    "computeType": "CPU",
+    "env": [
+      {
+        "key": "NER_MODEL",
+        "value": "dslim/bert-base-NER"
+      },
+      {
+        "key": "SENTIMENT_MODEL",
+        "value": "cardiffnlp/twitter-roberta-base-sentiment-latest"
+      },
+      {
+        "key": "SPACY_MODEL",
+        "value": "en_core_web_sm"
+      }
+    ]
+  }
+}
